@@ -1,0 +1,389 @@
+@use "./var.scss" as vars;
+
+body{
+    overflow-x: hidden;
+}
+
+details{
+    text-align: center;
+    width: 100%;
+}
+
+.tips-layout {
+    width: min(100%, 1400px);
+    min-height: calc(100vh - 40px);
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.5rem, 5vw, 4rem) 1rem;
+    box-sizing: border-box;
+    background: radial-gradient(ellipse at 50% 28%, rgba(89, 122, 166, 0.2), transparent 58%);
+}
+
+.tips-layout h1 {
+    margin: 0 0 1rem;
+    max-width: 850px;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+}
+
+.tips-layout h2 {
+    max-width: 760px;
+    margin: 0;
+    color: rgba(245, 245, 245, 0.72);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    justify-items: center;
+    width: min(100%, 700px);
+    margin-top: clamp(2rem, 5vw, 4rem);
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+
+    gap: 20vw;
+    padding: 10px;
+}
+
+.tips-img {
+    width: 25vw;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--secondary);
+    object-fit: cover;
+
+    @media (max-width: 768px) {
+        width: 50vw;
+    }
+}
+
+.tips-btn {
+    width: min(100%, 300px);
+    min-height: 250px;
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    font-weight: bold;
+
+    margin-top: 0;
+    background: linear-gradient(145deg, rgba(89, 122, 166, 0.25), rgba(39, 46, 61, 0.82));
+    color: var(--secondary);
+    border: 1px solid rgba(245, 245, 245, 0.16);
+    padding: 2rem;
+    border-radius: 18px;
+    cursor: pointer;
+    font-family: var(--font);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.tips-btn:hover {
+    transform: translateY(-6px);
+    border-color: rgba(142, 181, 232, 0.75);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.3), 0 0 24px rgba(89, 122, 166, 0.2);
+}
+
+.tips-btn:focus-visible {
+    outline: 3px solid #a9c9f3;
+    outline-offset: 4px;
+}
+
+.tips-btn img {
+    width: clamp(92px, 9vw, 132px);
+    height: clamp(92px, 9vw, 132px);
+    object-fit: contain;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.25));
+}
+
+@media (max-width: 560px) {
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tips-btn {
+        min-height: 210px;
+    }
+}
+
+.tips-smokes-canva {
+    width: 50%;
+    height: auto;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(300px, 1fr));
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+
+    @media (max-width: 1440px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 1024px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 768px) {
+        width: 75%;
+    }
+}
+
+.map-card {
+    &_dust2 {
+        background-image: url('https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_1_png.png');
+        background-size: cover;
+        width: 60%;
+        height: 100%;
+        margin: auto;
+        border-radius: 20px;
+        border: 1px solid var(--secondary);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-shadow: 0 0 15px rgba(0, 0, 0, 1);
+        cursor: pointer;
+        transition: 0.2s;
+
+        @media (max-width: 768px) {
+            width: 75%;
+        }
+    }
+
+    &_dust2:hover {
+        scale: 1.1;
+        box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.5);
+        transition: 0.2s;
+    }
+
+    &_mirage {
+        background-image: url('https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_1_png.png');
+        background-size: cover;
+        width: 60%;
+        height: 100%;
+        margin: auto;
+        border-radius: 10px;
+        border: 1px solid var(--secondary);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-shadow: 0 0 15px rgba(0, 0, 0, 1);
+        cursor: pointer;
+        transition: 0.2s;
+
+        @media (max-width: 768px) {
+            width: 75%;
+        }
+    }
+
+    &_mirage:hover {
+        scale: 1.1;
+        box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.5);
+        transition: 0.2s;
+    }
+
+    &_inferno {
+        background-image: url('https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_1_png.png');
+        background-size: cover;
+        width: 60%;
+        height: 100%;
+        margin: auto;
+        border-radius: 10px;
+        border: 1px solid var(--secondary);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-shadow: 0 0 15px rgba(0, 0, 0, 1);
+        cursor: pointer;
+        transition: 0.2s;
+
+        @media (max-width: 768px) {
+            width: 75%;
+        }
+    }
+
+    &_inferno:hover {
+        scale: 1.1;
+        box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.5);
+        transition: 0.2s;
+    }
+
+    &_nuke {
+        background-image: url('https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_1_png.png');
+        background-size: cover;
+        width: 60%;
+        height: 100%;
+        margin: auto;
+        border-radius: 10px;
+        border: 1px solid var(--secondary);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-shadow: 0 0 15px rgba(0, 0, 0, 1);
+        cursor: pointer;
+        transition: 0.2s;
+
+        @media (max-width: 768px) {
+            width: 75%;
+        }
+    }
+
+    &_nuke:hover {
+        scale: 1.1;
+        box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.5);
+        transition: 0.2s;
+    }
+
+    &_anubis {
+        background-image: url('https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_1_png.png');
+        background-size: cover;
+        width: 60%;
+        height: 100%;
+        margin: auto;
+        border-radius: 10px;
+        border: 1px solid var(--secondary);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-shadow: 0 0 15px rgba(0, 0, 0, 1);
+        cursor: pointer;
+        transition: 0.2s;
+
+        @media (max-width: 768px) {
+            width: 75%;
+        }
+    }
+
+    &_anubis:hover {
+        scale: 1.1;
+        box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.5);
+        transition: 0.2s;
+    }
+
+    &_ancient {
+        background-image: url('https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_1_png.png');
+        background-size: cover;
+        width: 60%;
+        height: 100%;
+        margin: auto;
+        border-radius: 10px;
+        border: 1px solid var(--secondary);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-shadow: 0 0 15px rgba(0, 0, 0, 1);
+        cursor: pointer;
+        transition: 0.2s;
+
+        @media (max-width: 768px) {
+            width: 75%;
+        }
+    }
+
+    &_ancient:hover {
+        scale: 1.1;
+        box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.5);
+        transition: 0.2s;
+    }
+
+    &_cache {
+        background-image: url('https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_1_png.png');
+        background-size: cover;
+        width: 60%;
+        height: 100%;
+        margin: auto;
+        border-radius: 10px;
+        border: 1px solid var(--secondary);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-shadow: 0 0 15px rgba(0, 0, 0, 1);
+        cursor: pointer;
+        transition: 0.2s;
+
+        @media (max-width: 768px) {
+            width: 75%;
+        }
+    }
+
+    &_cache:hover {
+        scale: 1.1;
+        box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.5);
+        transition: 0.2s;
+    }
+}
+
+.tips-btn-back {
+    width: 5vw;
+    height: 3vw;
+    font-size: 1vw;
+    background-color: var(--primary);
+    color: var(--secondary);
+    border: none;
+    padding: 0.5vw 1vw;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.tips-btn-back:hover {
+    box-shadow: 0 0 10px var(--primary);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.tips-smokes-layout {
+    margin: 0;
+    padding: 1vw;
+    width: 100%;
+    justify-items: center;
+}
+
+.smokes-canva {
+    width: 90%;
+    height: auto;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.smokes-lineup img {
+    width: 25rem;
+    height: auto;
+}
+
+.smoke-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+

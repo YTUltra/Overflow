@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Varela&display=swap');
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--secondary);
+}
+
+main {
+    flex: 1;
+    padding: 10px 20px;
+}
+
+:root {
+    --primary: #597aa6;
+    --primary-light: rgba(114, 135, 163, 0.5);
+    --secondary: #f5f5f5;
+    --bg: #2f2f3b;
+
+    --font: 'Varela', sans-serif;
+}

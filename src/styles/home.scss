@@ -1,0 +1,61 @@
+@use "./var.scss" as vars;
+
+section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(300px, 1fr));
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+
+    gap: 2rem;
+    padding: 10px 20px;
+    flex: 1;
+}
+
+section a {
+    text-decoration: underline;
+    color: var(--secondary);
+}
+
+.banner {
+    margin: 0;
+    background-image: url('../assets/Fundo.jpg');
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 27vw;
+}
+
+.banner h1 {
+    font-size: 8vw;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    transition: scale 0.3s ease-in-out;
+}
+
+.banner h1:hover {
+    scale: 1.05;
+    transition: scale 0.3s ease-in-out;
+}
+
+.layout {
+    margin: 0;
+    display: flex;
+}
+
+.nav-btn {
+    background-color: var(--primary);
+    color: var(--secondary);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.nav-btn:hover {
+    box-shadow: 0 0 10px var(--primary);
+    transition: box-shadow 0.3s ease-in-out;
+}

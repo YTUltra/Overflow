@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="metal" x1="24" y1="14" x2="103" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDEBFA"/>
+      <stop offset="1" stop-color="#7FA5D4"/>
+    </linearGradient>
+    <linearGradient id="core" x1="44" y1="40" x2="82" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#789CC9"/>
+      <stop offset="1" stop-color="#3F5F8C"/>
+    </linearGradient>
+  </defs>
+  <path d="M53 9h22l3.2 11.7a45 45 0 0 1 9.5 4l10.5-5.9 15.6 15.6-5.9 10.5a45 45 0 0 1 4 9.5L124 58v22l-12.1 3.2a45 45 0 0 1-4 9.5l5.9 10.5-15.6 15.6-10.5-5.9a45 45 0 0 1-9.5 4L75 129H53l-3.2-12.1a45 45 0 0 1-9.5-4l-10.5 5.9-15.6-15.6 5.9-10.5a45 45 0 0 1-4-9.5L4 80V58l12.1-3.2a45 45 0 0 1 4-9.5l-5.9-10.5 15.6-15.6 10.5 5.9a45 45 0 0 1 9.5-4L53 9Z" transform="translate(0 -5)" fill="url(#metal)" stroke="#EDF5FF" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="29" fill="#2F3B50" stroke="#DDEBFA" stroke-width="5"/>
+  <circle cx="64" cy="64" r="17" fill="url(#core)" stroke="#A9C5E8" stroke-width="3"/>
+  <circle cx="64" cy="64" r="5" fill="#EAF3FF"/>
+</svg>

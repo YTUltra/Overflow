@@ -1,0 +1,119 @@
+@use "./var.scss" as vars;
+
+.sidebar {
+  width: 10vw;
+  height: auto;
+  background-color: var(--bg);
+  font-family: var(--font);
+  text-align: center;
+  border-right: 2px solid var(--primary-light);
+  display: flex;
+  flex-direction: column;
+
+  @media (max-width: 1024px) {
+    width: 15vw;
+  }
+
+  @media (max-width: 768px) {
+    width: 25vw;
+  }
+
+  &_nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &_link {
+    color: var(--secondary);
+    padding: 0.5vw 1vw;
+    border-radius: 15px;
+    transition: scale 0.2s ease-in-out;
+
+    &_active {
+      background-color: var(--primary-light);
+    }
+  }
+
+  &_link:hover {
+    scale: 1.05;
+    transition: scale 0.2s ease-in-out;
+  }
+}
+
+.logo {
+  width: 5vw;
+  height: 5vw;
+
+  @media (max-width: 1440px) {
+    width: 6vw;
+    height: 6vw;
+  }
+
+  @media (max-width: 1024px) {
+    width: 8vw;
+    height: 8vw;
+  }
+
+  @media (max-width: 768px) {
+    width: 10vw;
+    height: 10vw;
+  }
+
+  margin-bottom: 20px;
+}
+
+.sidebar_content {
+  margin-top: 2vh;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: auto;
+}
+
+.sidebar_auth {
+  margin-top: auto;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2vh;
+}
+
+.auth_button {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  height: fit-content;
+  border: 0;
+  border-radius: 20px;
+  padding: 0.4rem 0.9rem;
+  background: var(--primary-light);
+  color: var(--secondary);
+  font-family: var(--font);
+  cursor: pointer;
+}
+
+.auth_button_secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.user_card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--secondary);
+}
+
+.user_card img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+a {
+  color: var(--secondary);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 10px;
+}

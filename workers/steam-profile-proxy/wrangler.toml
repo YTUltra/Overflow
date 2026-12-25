@@ -1,0 +1,7 @@
+name = "overflow-steam-profile-proxy"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Set this to the exact GitHub Pages origin after deploying the site.
+ALLOWED_ORIGIN = "*"

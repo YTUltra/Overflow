@@ -1,0 +1,89 @@
+@use "./var.scss" as vars;
+
+.layout {
+    margin: 0;
+    display: flex;
+}
+
+.nav-btn {
+    background-color: var(--primary);
+    color: var(--secondary);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: var(--font);
+}
+
+.admin-card {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.admin-form {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.admin-form input,
+.member-actions input,
+select {
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--secondary);
+}
+
+.admin-form button,
+.member-actions button {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.75rem 1rem;
+    background: var(--primary);
+    color: var(--secondary);
+    cursor: pointer;
+}
+
+option {
+    color: black;
+}
+
+.feedback {
+    margin-top: 0.75rem;
+    color: #cfe8ff;
+}
+
+.member-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.member-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.16);
+}
+
+.member-item p {
+    margin: 0.2rem 0 0;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.member-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
