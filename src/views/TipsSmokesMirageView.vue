@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router';
 
-import { useImageToggle } from '@/scripts/scripts_d2';
+import { useImageToggle, useImageScale } from '@/scripts/scripts_tips';
 import upperConnector from '@/assets/smokes_mirage/upperConnector.png';
 import upperConnectorExample from '@/assets/smokes_mirage/upperConnectorExample.png';
 import stairs from '@/assets/smokes_mirage/stairs.png';
@@ -29,25 +29,25 @@ import bDoorExample from '@/assets/smokes_mirage/bDoorExample.png';
 import windowLineup from '@/assets/smokes_mirage/windowLineups.png';
 
 const lineupsMid = [
-    { name: 'Ligação', image: useImageToggle(connector, connectorExample), desc: 'Jump Throw' },
-    { name: 'L', image: useImageToggle(short, shortExample), desc: 'Jump Throw' },
-    { name: 'Janelão', image: useImageToggle(windowLineup, windowLineup), desc: 'W + Jump Throw' },
+    { name: 'Ligação', image: useImageToggle(connector, connectorExample), scale: useImageScale(), desc: 'Jump Throw' },
+    { name: 'L', image: useImageToggle(short, shortExample), scale: useImageScale(), desc: 'Jump Throw' },
+    { name: 'Janelão', image: useImageToggle(windowLineup, windowLineup), scale: useImageScale(), desc: 'W + Jump Throw' },
 ];
 
 const lineupsA = [
-    { name: 'CT', image: useImageToggle(ct, ctExample), desc: 'Jump Throw' },
-    { name: 'Passagem', image: useImageToggle(lowerStairs, lowerStairsExample), desc: 'Jump Throw' },
-    { name: 'Cabecinha', image: useImageToggle(stairs, stairsExample), desc: 'Jump Throw' },
-    { name: 'Ligação Cima', image: useImageToggle(upperConnector, upperConnectorExample), desc: 'Jump Throw' },
-    { name: 'Jungle', image: useImageToggle(jungle, jungleExample), desc: 'Jump Throw' },
+    { name: 'CT', image: useImageToggle(ct, ctExample), scale: useImageScale(), desc: 'Jump Throw' },
+    { name: 'Passagem', image: useImageToggle(lowerStairs, lowerStairsExample), scale: useImageScale(), desc: 'Jump Throw' },
+    { name: 'Cabecinha', image: useImageToggle(stairs, stairsExample), scale: useImageScale(), desc: 'Jump Throw' },
+    { name: 'Ligação Cima', image: useImageToggle(upperConnector, upperConnectorExample), scale: useImageScale(), desc: 'Jump Throw' },
+    { name: 'Jungle', image: useImageToggle(jungle, jungleExample), scale: useImageScale(), desc: 'Jump Throw' },
 ];
 
 const lineupsB = [
-    { name: 'Porta B', image: useImageToggle(bDoor, bDoorExample), desc: 'Jump Throw' },
-    { name: 'Janela B', image: useImageToggle(bWindow, bWindowExample), desc: 'Jump Throw' },
-    { name: 'L do B', image: useImageToggle(bShort, bShortExample), desc: 'Esquerdo' },
-    { name: 'Arco Direito B', image: useImageToggle(bRightArc, bRightArcExample), desc: 'Jump Throw' },
-    { name: 'Arco Esquerdo B', image: useImageToggle(bLeftArc, bLeftArcExample), desc: 'Jump Throw' },
+    { name: 'Porta B', image: useImageToggle(bDoor, bDoorExample), scale: useImageScale(), desc: 'Jump Throw' },
+    { name: 'Janela B', image: useImageToggle(bWindow, bWindowExample), scale: useImageScale(), desc: 'Jump Throw' },
+    { name: 'L do B', image: useImageToggle(bShort, bShortExample), scale: useImageScale(), desc: 'Esquerdo' },
+    { name: 'Arco Direito B', image: useImageToggle(bRightArc, bRightArcExample), scale: useImageScale(), desc: 'Jump Throw' },
+    { name: 'Arco Esquerdo B', image: useImageToggle(bLeftArc, bLeftArcExample), scale: useImageScale(), desc: 'Jump Throw' },
 ];
 
 const router = useRouter();
@@ -57,16 +57,20 @@ const router = useRouter();
             <div class="tips-smokes-layout">
                 <button class="tips-btn-back" @click="router.push('/tips/smokes/')">Voltar</button>
                 <h1>Smokes Mirage</h1>
+                <p class="smokes-hint">Botão esquerdo aplica zoom e botão direito mostra o exemplo.</p>
                 <details>
                     <summary>Bomb A</summary>
                     <div class="smokes-canva">
-                        <div v-for="lineup in lineupsA" :key="lineup.name" class="smokes-lineup">
+                        <div v-for="lineup in lineupsA" :key="lineup.name">
                             <div class="smoke-title">
                                 <h3>{{ lineup.name }}</h3>
                                 <p>{{ lineup.desc }}</p>
                             </div>
-                            <img :src="lineup.image.currentImage" :alt="`Smoke ${lineup.name}`"
-                                @click="lineup.image.toggleImage" style="cursor: pointer;">
+                            <div class="smokes-lineup">
+                                <img :src="lineup.image.currentImage" :alt="`Smoke ${lineup.name}`"
+                                    @contextmenu.prevent="lineup.image.toggleImage" @click="lineup.scale.scaleImage"
+                                    :style="{ cursor: 'pointer', transform: 'scale(' + lineup.scale.scale + ')' }">
+                            </div>
                         </div>
                     </div>
                 </details>
@@ -79,7 +83,8 @@ const router = useRouter();
                                 <p>{{ lineup.desc }}</p>
                             </div>
                             <img :src="lineup.image.currentImage" :alt="`Smoke ${lineup.name}`"
-                                @click="lineup.image.toggleImage" style="cursor: pointer;">
+                                @contextmenu.prevent="lineup.image.toggleImage" @click="lineup.scale.scaleImage"
+                                :style="{ cursor: 'pointer', transform: 'scale(' + lineup.scale.scale + ')' }">
                         </div>
                     </div>
                 </details>
@@ -92,7 +97,8 @@ const router = useRouter();
                                 <p>{{ lineup.desc }}</p>
                             </div>
                             <img :src="lineup.image.currentImage" :alt="`Smoke ${lineup.name}`"
-                                @click="lineup.image.toggleImage" style="cursor: pointer;">
+                                @contextmenu.prevent="lineup.image.toggleImage" @click="lineup.scale.scaleImage"
+                                :style="{ cursor: 'pointer', transform: 'scale(' + lineup.scale.scale + ')' }">
                         </div>
                     </div>
                 </details>
@@ -100,3 +106,4 @@ const router = useRouter();
 </template>
 
 <style src="./src/styles/tips.scss"></style>
+

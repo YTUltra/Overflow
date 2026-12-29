@@ -20,3 +20,15 @@ export function useImageToggle(defaultImage: string, alternateImage: string) {
     });
 }
 
+export function useImageScale() {
+    const scale = ref(1);
+
+    const scaleImage = () => {
+        scale.value = scale.value === 1 ? 3 : 1;
+    }
+
+    return reactive({
+        scale,
+        scaleImage,
+    });
+}

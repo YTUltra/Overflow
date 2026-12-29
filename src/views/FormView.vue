@@ -78,35 +78,66 @@ async function submitForm() {
     <div class="layout">
         <SideBar option="form" />
 
-        <main style="padding: 0; height: 100vh;">
+        <main class="form-page">
             <section v-if="!isAuthenticated" class="auth-required-card">
-                <h2>Para evitar spam de formulários, por favor entre com o Google.</h2>
+                <span class="form-kicker">Overflow · Recrutamento</span>
+                <h1>Vamos jogar juntos?</h1>
+                <p>Entre com o Google pelo menu lateral para preencher sua candidatura.</p>
             </section>
 
-            <form v-else @submit.prevent="submitForm">
-                <label for="name">Nome:</label>
-                <input v-model="name" type="text" id="name" name="name" required />
-                <label for="steamId">SteamID64 ou URL do perfil:</label>
-                <input v-model="steamId" type="text" id="steamId" name="steamId" required />
-                <label for="funcao">Função desejada:</label>
-                <select v-model="funcao" name="funcao">
-                    <option value="Entry Fragger">Entry Fragger</option>
-                    <option value="AWPer">AWPer</option>
-                    <option value="Suporte">Suporte</option>
-                    <option value="In-Game Leader">In-Game Leader</option>
-                    <option value="Lurker">Lurker</option>
-                    <option value="Coach">Coach</option>
-                </select>
-                <label for="nivelCS">Nível no CS2:</label>
-                <input type="number" v-model.number="nivelCS" id="nivelCS" name="nivelCS" min="0" max="30000" />
-                <label for="nivelGC">Nível na GC: (deixe 0 se não possuir)</label>
-                <input v-model.number="nivelGC" type="range" min="0" max="20" id="nivelGC" name="nivelGC" />
-                <p id="nivelGCValue">{{ nivelGC }}</p>
-                <label for="nivelFI">Nível na FaceIT: (deixe 0 se não possuir)</label>
-                <input v-model.number="nivelFI" type="range" min="0" max="10" id="nivelFI" name="nivelFI" />
-                <p id="nivelFIValue">{{ nivelFI }}</p>
-                <button type="submit" :disabled="isSubmitting">
-                    {{ isSubmitting ? 'Enviando...' : 'Enviar' }}
+            <form v-else class="application-form" @submit.prevent="submitForm">
+                <header class="application-form__header">
+                    <span class="form-kicker">Overflow · Recrutamento</span>
+                    <h1>Faça parte do time</h1>
+                </header>
+
+                <div class="application-form__fields">
+                    <div class="form-field">
+                        <label for="name">Nome</label>
+                        <input v-model="name" type="text" id="name" name="name" placeholder="Como podemos chamar você?" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label for="steamId">SteamID64 ou URL do perfil</label>
+                        <input v-model="steamId" type="text" id="steamId" name="steamId" placeholder="Cole o link do seu perfil Steam" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label for="funcao">Função desejada</label>
+                        <select v-model="funcao" id="funcao" name="funcao">
+                            <option value="Entry Fragger">Entry Fragger</option>
+                            <option value="AWPer">AWPer</option>
+                            <option value="Suporte">Suporte</option>
+                            <option value="In-Game Leader">In-Game Leader</option>
+                            <option value="Lurker">Lurker</option>
+                            <option value="Coach">Coach</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="nivelCS">Nível no CS2</label>
+                        <input type="number" v-model.number="nivelCS" id="nivelCS" name="nivelCS" min="0" max="30000" placeholder="Ex.: 15000" />
+                    </div>
+
+                    <div class="form-field form-field--range">
+                        <label for="nivelGC">Nível na GC <span>0 se não possuir</span></label>
+                        <div class="form-range-control">
+                            <input v-model.number="nivelGC" type="range" min="0" max="20" id="nivelGC" name="nivelGC" />
+                            <output id="nivelGCValue">{{ nivelGC }}</output>
+                        </div>
+                    </div>
+
+                    <div class="form-field form-field--range">
+                        <label for="nivelFI">Nível na FaceIT <span>0 se não possuir</span></label>
+                        <div class="form-range-control">
+                            <input v-model.number="nivelFI" type="range" min="0" max="10" id="nivelFI" name="nivelFI" />
+                            <output id="nivelFIValue">{{ nivelFI }}</output>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="application-form__submit" type="submit" :disabled="isSubmitting">
+                    {{ isSubmitting ? 'Enviando...' : 'Enviar candidatura' }}
                 </button>
                 <p v-if="feedbackMessage" class="feedback">{{ feedbackMessage }}</p>
             </form>

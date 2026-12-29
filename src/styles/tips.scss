@@ -123,12 +123,12 @@ details{
     height: auto;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(4, minmax(300px, 1fr));
+    grid-template-columns: repeat(4, minmax(350px, 1fr));
     align-items: center;
     justify-content: center;
-    gap: 4rem;
+    gap: 5rem 0.5rem;
 
-    @media (max-width: 1440px) {
+    @media (max-width: 1680px) {
         grid-template-columns: repeat(3, 1fr);
     }
 
@@ -376,9 +376,164 @@ details{
     gap: 2rem;
 }
 
-.smokes-lineup img {
-    width: 25rem;
+.smokes-lineup {
+    width: 15rem;
     height: auto;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+.smokes-lineup img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.smokes-hint {
+    margin: 0 0 1.25rem;
+    color: rgba(245, 245, 245, 0.72);
+    text-align: center;
+}
+
+.tips-smokes-layout > details {
+    width: min(100%, 75rem);
+    margin: 1rem auto;
+    border: 1px solid rgba(173, 197, 229, 0.2);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(89, 122, 166, 0.12), rgba(22, 27, 38, 0.7));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.tips-smokes-layout > details:hover,
+.tips-smokes-layout > details[open] {
+    border-color: rgba(142, 181, 232, 0.48);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+}
+
+.tips-smokes-layout > details > summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 3.75rem;
+    padding: 0.9rem 1.25rem 0.9rem 1.5rem;
+    color: var(--secondary);
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tips-smokes-layout > details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.tips-smokes-layout > details > summary::before {
+    width: 0.35rem;
+    height: 1.65rem;
+    margin-right: 0.9rem;
+    border-radius: 1rem;
+    background: linear-gradient(180deg, #a9c9f3, var(--primary));
+    content: '';
+}
+
+.tips-smokes-layout > details > summary::after {
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-left: auto;
+    border-right: 2px solid rgba(245, 245, 245, 0.75);
+    border-bottom: 2px solid rgba(245, 245, 245, 0.75);
+    content: '';
+    transform: rotate(45deg) translateY(-0.15rem);
+    transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.tips-smokes-layout > details[open] > summary {
+    border-bottom: 1px solid rgba(173, 197, 229, 0.16);
+    background: rgba(89, 122, 166, 0.1);
+}
+
+.tips-smokes-layout > details[open] > summary::after {
+    border-color: #a9c9f3;
+    transform: rotate(225deg) translateY(-0.1rem);
+}
+
+.tips-smokes-layout > details > .smokes-canva {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.25rem;
+    animation: smoke-section-in 180ms ease-out;
+}
+
+.tips-smokes-layout > details > .smokes-canva > div {
+    box-sizing: border-box;
+    flex: 0 1 17rem;
+    width: 17rem;
+    max-width: 100%;
+    padding: 1rem;
+    border: 1px solid rgba(173, 197, 229, 0.16);
+    border-radius: 14px;
+    background: rgba(12, 16, 24, 0.38);
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.tips-smokes-layout > details > .smokes-canva > div:hover {
+    position: relative;
+    z-index: 2;
+    transform: translateY(-3px);
+    border-color: rgba(142, 181, 232, 0.38);
+    background: rgba(31, 41, 57, 0.65);
+}
+
+.tips-smokes-layout > details .smoke-title {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    text-align: center;
+}
+
+.tips-smokes-layout > details .smoke-title h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.tips-smokes-layout > details .smoke-title p {
+    margin: 0;
+    color: rgba(201, 219, 242, 0.74);
+    font-size: 0.85rem;
+}
+
+@keyframes smoke-section-in {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 560px) {
+    .tips-smokes-layout > details > summary {
+        min-height: 3.25rem;
+        padding-inline: 1rem;
+    }
+
+    .tips-smokes-layout > details > .smokes-canva {
+        padding: 0.85rem;
+        gap: 1rem;
+    }
 }
 
 .smoke-title {
